@@ -1,0 +1,60 @@
+{{define "title"}}Início - Sabor Italiano{{end}}
+
+{{define "content"}}
+<section class="hero">
+  <div class="hero-content">
+    <h2>Bem-vindo ao Sabor Italiano</h2>
+    <p>Autenticidade e tradição em cada fatia. Nossas pizzas são feitas com ingredientes frescos e receitas tradicionais da Itália.</p>
+    <div class="hero-buttons">
+      <a href="/cardapio" class="btn btn-primary">Ver Cardápio</a>
+      <a href="/reservas" class="btn btn-secondary">Fazer Reserva</a>
+    </div>
+  </div>
+</section>
+
+<section class="destaques container">
+  <h2 class="section-title">Nossos Destaques</h2>
+  <div class="destaques-grid">
+    {{range .Destaques}}
+    <div class="produto-card">
+      <div class="produto-imagem" style="background-image: url('{{.Imagem}}')"></div>
+      <div class="produto-info">
+        <h3>{{.Nome}}</h3>
+        <p class="produto-descricao">{{.Descricao}}</p>
+        <div class="produto-footer">
+          <span class="produto-preco">R$ {{printf "%.2f" .Preco}}</span>
+          <button class="btn btn-small"><i class="fas fa-plus"></i> Pedir</button>
+        </div>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</section>
+
+<section class="promocoes-home">
+  <div class="container">
+    <h2 class="section-title">Promoções Especiais</h2>
+    <div class="promocoes-grid">
+      {{range .Promocoes}}
+      <div class="promocao-card">
+        <div class="promocao-badge">{{.Desconto}}</div>
+        <h3>{{.Titulo}}</h3>
+        <p>{{.Descricao}}</p>
+        <p class="promocao-validade"><i class="far fa-calendar-alt"></i> Válido até: {{.ValidoAte}}</p>
+        <a href="/promocoes" class="btn btn-outline">Ver Detalhes</a>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section class="sobre-preview container">
+  <div class="sobre-content">
+    <h2 class="section-title">Nossa História</h2>
+    <p>Desde 1995, o Sabor Italiano traz a autêntica culinária da Itália para sua mesa. Com receitas tradicionais passadas de geração em geração e ingredientes selecionados, garantimos uma experiência gastronômica única.</p>
+    <p>Nossa missão é proporcionar momentos especiais através da comida, mantendo viva a tradição italiana em cada prato que servimos.</p>
+    <a href="/sobre" class="btn btn-primary">Conheça Nossa História</a>
+  </div>
+  <div class="sobre-imagem"></div>
+</section>
+{{end}}

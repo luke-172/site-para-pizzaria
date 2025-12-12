@@ -1,0 +1,95 @@
+{{define "content"}}
+<section class="contato-hero">
+  <div class="container">
+    <h1>Entre em Contato</h1>
+    <p>Estamos aqui para atender você</p>
+  </div>
+</section>
+
+<section class="container contato-conteudo">
+  <div class="contato-grid">
+    <div class="contato-info">
+      <h2 class="section-title">Nossas Informações</h2>
+      
+      <div class="info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <div>
+          <h3>Endereço</h3>
+          <p>Rua das Pizzas, 123 - Centro</p>
+          <p>São Paulo - SP, 01234-567</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <i class="fas fa-phone"></i>
+        <div>
+          <h3>Telefone</h3>
+          <p>(11) 3456-7890</p>
+          <p>(11) 98765-4321 (WhatsApp)</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <h3>Email</h3>
+          <p>contato@saboritaliano.com</p>
+          <p>reservas@saboritaliano.com</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <i class="fas fa-clock"></i>
+        <div>
+          <h3>Horário de Funcionamento</h3>
+          <p><strong>Segunda a Quinta:</strong> 18h - 23h</p>
+          <p><strong>Sexta e Sábado:</strong> 18h - 00h</p>
+          <p><strong>Domingo:</strong> 18h - 22h</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contato-form">
+      <h2 class="section-title">Envie uma Mensagem</h2>
+      <form method="POST" action="/contato/enviar">
+        <div class="form-group">
+          <label for="nome">Nome Completo *</label>
+          <input type="text" id="nome" name="nome" value="{{.Mensagem.Nome}}" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" value="{{.Mensagem.Email}}" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" value="{{.Mensagem.Telefone}}">
+        </div>
+        
+        <div class="form-group">
+          <label for="assunto">Assunto *</label>
+          <select id="assunto" name="assunto" required>
+            <option value="">Selecione...</option>
+            <option value="reserva" {{if eq .Mensagem.Assunto "reserva"}}selected{{end}}>Reserva de Mesa</option>
+            <option value="pedido" {{if eq .Mensagem.Assunto "pedido"}}selected{{end}}>Pedido Online</option>
+            <option value="duvida" {{if eq .Mensagem.Assunto "duvida"}}selected{{end}}>Dúvida sobre Cardápio</option>
+            <option value="reclamacao" {{if eq .Mensagem.Assunto "reclamacao"}}selected{{end}}>Reclamação</option>
+            <option value="sugestao" {{if eq .Mensagem.Assunto "sugestao"}}selected{{end}}>Sugestão</option>
+            <option value="outro" {{if eq .Mensagem.Assunto "outro"}}selected{{end}}>Outro</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="mensagem">Mensagem *</label>
+          <textarea id="mensagem" name="mensagem" rows="5" required>{{.Mensagem.Mensagem}}</textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i> Enviar Mensagem
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{{end}}

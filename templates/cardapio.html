@@ -1,0 +1,115 @@
+{{define "content"}}
+<section class="cardapio-hero">
+  <div class="container">
+    <h1>Nosso Cardápio</h1>
+    <p>Sabores autênticos preparados com tradição</p>
+  </div>
+</section>
+
+<section class="container cardapio-conteudo">
+  <!-- Tabs simples usando links -->
+  <div class="categoria-tabs">
+    <a href="#pizzas" class="categoria-tab active">Pizzas</a>
+    <a href="#massas" class="categoria-tab">Massas</a>
+    <a href="#bebidas" class="categoria-tab">Bebidas</a>
+    <a href="#sobremesas" class="categoria-tab">Sobremesas</a>
+  </div>
+  
+  <!-- Seção Pizzas -->
+  <div class="categoria-conteudo active" id="pizzas">
+    <h2 class="categoria-titulo">Pizzas Artesanais</h2>
+    <div class="itens-grid">
+      {{range .Cardapio.Pizzas}}
+      <div class="item-card">
+        <div class="item-header">
+          <h3>{{.Nome}}</h3>
+          <span class="item-preco">R$ {{printf "%.2f" .Preco}}</span>
+        </div>
+        <p class="item-descricao">{{.Descricao}}</p>
+        <form method="POST" action="/pedido/adicionar" style="display: inline;">
+          <input type="hidden" name="produto_id" value="{{.ID}}">
+          <button type="submit" class="btn btn-small btn-cardapio">
+            <i class="fas fa-cart-plus"></i> Adicionar
+          </button>
+        </form>
+      </div>
+      {{end}}
+    </div>
+  </div>
+  
+  <!-- Seção Massas -->
+  <div class="categoria-conteudo" id="massas">
+    <h2 class="categoria-titulo">Massas Italianas</h2>
+    <div class="itens-grid">
+      {{range .Cardapio.Massas}}
+      <div class="item-card">
+        <div class="item-header">
+          <h3>{{.Nome}}</h3>
+          <span class="item-preco">R$ {{printf "%.2f" .Preco}}</span>
+        </div>
+        <p class="item-descricao">{{.Descricao}}</p>
+        <form method="POST" action="/pedido/adicionar" style="display: inline;">
+          <input type="hidden" name="produto_id" value="{{.ID}}">
+          <button type="submit" class="btn btn-small btn-cardapio">
+            <i class="fas fa-cart-plus"></i> Adicionar
+          </button>
+        </form>
+      </div>
+      {{end}}
+    </div>
+  </div>
+  
+  <!-- Seção Bebidas -->
+  <div class="categoria-conteudo" id="bebidas">
+    <h2 class="categoria-titulo">Bebidas</h2>
+    <div class="itens-grid">
+      {{range .Cardapio.Bebidas}}
+      <div class="item-card">
+        <div class="item-header">
+          <h3>{{.Nome}}</h3>
+          <span class="item-preco">R$ {{printf "%.2f" .Preco}}</span>
+        </div>
+        <p class="item-descricao">{{.Descricao}}</p>
+        <form method="POST" action="/pedido/adicionar" style="display: inline;">
+          <input type="hidden" name="produto_id" value="{{.ID}}">
+          <button type="submit" class="btn btn-small btn-cardapio">
+            <i class="fas fa-cart-plus"></i> Adicionar
+          </button>
+        </form>
+      </div>
+      {{end}}
+    </div>
+  </div>
+  
+  <!-- Seção Sobremesas -->
+  <div class="categoria-conteudo" id="sobremesas">
+    <h2 class="categoria-titulo">Sobremesas</h2>
+    <div class="itens-grid">
+      {{range .Cardapio.Sobremesas}}
+      <div class="item-card">
+        <div class="item-header">
+          <h3>{{.Nome}}</h3>
+          <span class="item-preco">R$ {{printf "%.2f" .Preco}}</span>
+        </div>
+        <p class="item-descricao">{{.Descricao}}</p>
+        <form method="POST" action="/pedido/adicionar" style="display: inline;">
+          <input type="hidden" name="produto_id" value="{{.ID}}">
+          <button type="submit" class="btn btn-small btn-cardapio">
+            <i class="fas fa-cart-plus"></i> Adicionar
+          </button>
+        </form>
+      </div>
+      {{end}}
+    </div>
+  </div>
+  
+  <!-- Botão para finalizar pedido -->
+  <div class="finalizar-pedido-container">
+    <form method="POST" action="/pedido/finalizar">
+      <button type="submit" class="btn btn-primary btn-finalizar">
+        <i class="fas fa-shopping-cart"></i> Finalizar Pedido
+      </button>
+    </form>
+  </div>
+</section>
+{{end}}

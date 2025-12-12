@@ -1,0 +1,19 @@
+{{define "content"}}
+<section class="sucesso-hero">
+  <div class="container">
+    <div class="sucesso-mensagem">
+      <i class="fas fa-check-circle sucesso-icone"></i>
+      <h1>Pedido Realizado com Sucesso!</h1>
+      <p>{{.MensagemSucesso}}</p>
+      <div class="sucesso-botoes">
+        <a href="/cardapio" class="btn btn-primary">
+          <i class="fas fa-utensils"></i> Voltar ao Cardápio
+        </a>
+        <a href="/" class="btn btn-secondary">
+          <i class="fas fa-home"></i> Página Inicial
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

@@ -1,0 +1,114 @@
+{{define "content"}}
+<section class="reservas-hero">
+  <div class="container">
+    <h1>Faça sua Reserva</h1>
+    <p>Garanta seu lugar em nossa pizzaria</p>
+  </div>
+</section>
+
+<section class="container reservas-conteudo">
+  <div class="reservas-grid">
+    <div class="reservas-form-container">
+      <h2 class="section-title">Reservar Mesa</h2>
+      
+      <form method="POST" action="/reservas/enviar" class="reserva-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome Completo *</label>
+            <input type="text" id="nome" name="nome" value="{{.Reserva.Nome}}" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="telefone">Telefone *</label>
+            <input type="tel" id="telefone" name="telefone" value="{{.Reserva.Telefone}}" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" value="{{.Reserva.Email}}" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="pessoas">Número de Pessoas *</label>
+            <select id="pessoas" name="pessoas" required>
+              <option value="">Selecione...</option>
+              <option value="1" {{if eq .Reserva.Pessoas 1}}selected{{end}}>1 pessoa</option>
+              <option value="2" {{if eq .Reserva.Pessoas 2}}selected{{end}}>2 pessoas</option>
+              <option value="3" {{if eq .Reserva.Pessoas 3}}selected{{end}}>3 pessoas</option>
+              <option value="4" {{if eq .Reserva.Pessoas 4}}selected{{end}}>4 pessoas</option>
+              <option value="5" {{if eq .Reserva.Pessoas 5}}selected{{end}}>5 pessoas</option>
+              <option value="6" {{if eq .Reserva.Pessoas 6}}selected{{end}}>6 pessoas</option>
+              <option value="7" {{if eq .Reserva.Pessoas 7}}selected{{end}}>7 ou mais pessoas</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="data">Data *</label>
+            <input type="date" id="data" name="data" value="{{.Reserva.Data}}" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="hora">Horário *</label>
+            <select id="hora" name="hora" required>
+              <option value="">Selecione...</option>
+              <option value="18:00" {{if eq .Reserva.Hora "18:00"}}selected{{end}}>18:00</option>
+              <option value="18:30" {{if eq .Reserva.Hora "18:30"}}selected{{end}}>18:30</option>
+              <option value="19:00" {{if eq .Reserva.Hora "19:00"}}selected{{end}}>19:00</option>
+              <option value="19:30" {{if eq .Reserva.Hora "19:30"}}selected{{end}}>19:30</option>
+              <option value="20:00" {{if eq .Reserva.Hora "20:00"}}selected{{end}}>20:00</option>
+              <option value="20:30" {{if eq .Reserva.Hora "20:30"}}selected{{end}}>20:30</option>
+              <option value="21:00" {{if eq .Reserva.Hora "21:00"}}selected{{end}}>21:00</option>
+              <option value="21:30" {{if eq .Reserva.Hora "21:30"}}selected{{end}}>21:30</option>
+              <option value="22:00" {{if eq .Reserva.Hora "22:00"}}selected{{end}}>22:00</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="observacoes">Observações (opcional)</label>
+          <textarea id="observacoes" name="observacoes" rows="3">{{.Reserva.Observacoes}}</textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-reserva">
+          <i class="fas fa-calendar-check"></i> Confirmar Reserva
+        </button>
+      </form>
+    </div>
+    
+    <div class="reservas-info">
+      <h3><i class="fas fa-clock"></i> Horário de Funcionamento</h3>
+      <div class="horario-item">
+        <span>Segunda a Quinta</span>
+        <span>18h - 23h</span>
+      </div>
+      <div class="horario-item">
+        <span>Sexta e Sábado</span>
+        <span>18h - 00h</span>
+      </div>
+      <div class="horario-item">
+        <span>Domingo</span>
+        <span>18h - 22h</span>
+      </div>
+      
+      <h3><i class="fas fa-info-circle"></i> Informações Importantes</h3>
+      <ul class="info-lista">
+        <li>Reservas confirmadas até 2 horas antes do horário</li>
+        <li>Atrasos superiores a 15 minutos podem cancelar a reserva</li>
+        <li>Para grupos maiores que 6 pessoas, favor entrar em contato</li>
+        <li>Ambiente familiar e climatizado</li>
+      </ul>
+      
+      <div class="contato-rapido">
+        <h3><i class="fas fa-phone-alt"></i> Dúvidas?</h3>
+        <p>Entre em contato conosco:</p>
+        <p class="telefone-destaque">(11) 3456-7890</p>
+        <a href="/contato" class="btn btn-outline">Ir para Contato</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}
